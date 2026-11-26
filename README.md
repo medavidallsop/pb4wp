@@ -1,4 +1,4 @@
-![Plugin Boilerplate for WordPress (PB4WP)](.github/images/banner.webp)
+<img src=".github/images/banner.webp" width="200" alt="Plugin Boilerplate for WordPress (PB4WP)" />
 
 # Plugin Boilerplate for WordPress (PB4WP)
 
