@@ -43,7 +43,7 @@
 			"php ./vendor/bin/wp-since check"
 		],
 		"zip": [
-			"rm -rf zip && mkdir -p zip && wp dist-archive ./ ./zip/"
+			"bash ./bin/zip.sh"
 		]
 	},
 	"require-dev": {
