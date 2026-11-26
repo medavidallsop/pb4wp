@@ -1,7 +1,0 @@
-@mixin example-scss {
-	background-color: blue;
-}
-
-.example-scss {
-	@include example-scss;
-}

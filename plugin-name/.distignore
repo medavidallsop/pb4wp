@@ -5,6 +5,7 @@
 # Ignore specific development/build directories (root).
 /bin
 /client
+/tests
 /zip
 
 # Ignore temporary directories (anywhere).
@@ -26,6 +27,7 @@ scoper.custom.php
 # Ignore coding standard reports and build configuration files (anywhere).
 phpcs.xml
 phpcs-report.txt
+phpunit.xml.dist
 webpack.config.js
 
 # Ignore OS-generated or temporary files (anywhere).

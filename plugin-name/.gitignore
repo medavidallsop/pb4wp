@@ -5,11 +5,16 @@ Thumbs.db
 # Ignore coding standard reports (anywhere).
 phpcs-report.txt
 
-# Ignore asset/build directories (root).
-/assets
+# Ignore built assets (root). Keep tracked files such as assets/images/.
+/assets/*
+!/assets/images/
+!/assets/images/**
 /zip
 
 # Ignore dependency directories (anywhere).
 node_modules/
 vendor/
-vendor_prefixed/
+vendor-prefixed/
+
+# Ignore PHPUnit cache.
+.phpunit.result.cache

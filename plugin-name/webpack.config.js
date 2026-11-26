@@ -1,15 +1,22 @@
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
+const RemoveEmptyScriptsPlugin = require('webpack-remove-empty-scripts');
+
+const assetsPath = path.resolve(__dirname, 'assets');
+
+// Entry points under /client. Add one entry per built asset pair (name.js + name.css).
+// Styles are usually imported from JS; a CSS/SCSS path also works as an entry (empty JS is removed).
+const entries = {
+	example: './client/example.js',
+};
 
 // Base configuration shared between minified and non-minified.
 const baseConfig = {
-	entry: {
-		'example-bundle': './client/bundle/example-bundle.js', // Add more entries as needed.
-	},
+	entry: entries,
 	stats: 'minimal',
 	cache: {
-		type: 'filesystem', // Use filesystem cache.
+		type: 'filesystem',
 	},
 	module: {
 		rules: [
@@ -25,20 +32,32 @@ const baseConfig = {
 	},
 };
 
-// Minified configuration.
+/*
+Minified configuration.
+
+Enqueue the .min.js / .min.css files in production.
+*/
 const minifiedConfig = {
 	...baseConfig,
+	name: 'minified',
 	output: {
 		filename: '[name].min.js',
-		path: path.resolve(__dirname, 'assets/bundle'),
+		path: assetsPath,
+		// Keep tracked non-built assets (e.g. images/) when cleaning.
+		clean: {
+			keep: (asset) => asset === 'images' || asset.startsWith('images/'),
+		},
 	},
 	plugins: [
+		new RemoveEmptyScriptsPlugin(),
 		new MiniCssExtractPlugin({
 			filename: '[name].min.css',
 		}),
 	],
 	optimization: {
 		minimizer: ['...', new CssMinimizerPlugin()],
+		runtimeChunk: false,
+		splitChunks: false,
 	},
 	mode: 'production',
 };
@@ -46,31 +65,31 @@ const minifiedConfig = {
 /*
 Non-minified configuration.
 
-This configuration is primarily needed for JavaScript translations to work correctly:
-- The `wp i18n make-pot` command ignores .min.js files, so it cannot extract translatable
-  strings from minified bundles.
-- While the minified version is what gets enqueued via `wp_enqueue_script()`,
-  WordPress uses the non-minified version as the source.
-- It's not possible to extract strings from /client source files and then enqueue
-  the equivalent minified files from /assets, as the translation system needs to match
-  the exact file structure.
+Needed for JavaScript translations:
+- `wp i18n make-pot` ignores .min.js, so strings must exist in a sibling .js file.
+- WordPress matches translation JSON to the non-min source alongside the enqueued .min.js.
+- Source under /client is excluded from make-pot; built /assets files are scanned instead.
 */
 const nonMinifiedConfig = {
 	...baseConfig,
+	name: 'nonMinified',
+	// Run after minified so its clean step cannot wipe non-min output.
+	dependencies: ['minified'],
 	output: {
 		filename: '[name].js',
-		path: path.resolve(__dirname, 'assets/bundle'),
-		clean: false, // Don't clean the output directory to preserve minified files.
+		path: assetsPath,
+		clean: false,
 	},
 	plugins: [
+		new RemoveEmptyScriptsPlugin(),
 		new MiniCssExtractPlugin({
 			filename: '[name].css',
 		}),
 	],
 	optimization: {
 		minimize: false,
-		runtimeChunk: false, // Disable runtime chunk to minimize webpack bootstrap.
-		splitChunks: false, // Disable code splitting.
+		runtimeChunk: false,
+		splitChunks: false,
 	},
 	mode: 'production',
 };

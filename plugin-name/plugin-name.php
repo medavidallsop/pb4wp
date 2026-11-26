@@ -7,7 +7,7 @@
  * Author URI: https://example.com
  * Version: 1.0.0
  * Requires PHP: 7.4
- * Requires at least: 5.0
+ * Requires at least: 5.5
  * Domain Path: /i18n/languages/
  * Text Domain: plugin-name
  * License: GNU General Public License v3.0
@@ -22,7 +22,7 @@ namespace VendorName\PluginName;
 
 defined( 'ABSPATH' ) or exit;
 
-require_once __DIR__ . '/vendor_prefixed/autoload.php';
+require_once __DIR__ . '/vendor-prefixed/autoload.php';
 require_once __DIR__ . '/vendor/autoload.php';
 
 use VendorName\PluginName\Example_Class;

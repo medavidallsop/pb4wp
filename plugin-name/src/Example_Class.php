@@ -40,50 +40,23 @@ class Example_Class {
 	 * @since 1.0.0
 	 */
 	public function enqueue_example(): void {
-		// Enqueue the bundled CSS.
 		wp_enqueue_style(
-			'plugin-name-bundle',
-			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/bundle/example-bundle.min.css',
+			'plugin-name-example',
+			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/example.min.css',
 			array(),
 			PLUGIN_NAME_PLUGIN_VERSION
 		);
 
-		// Enqueue the bundled JavaScript.
 		wp_enqueue_script(
-			'plugin-name-bundle',
-			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/bundle/example-bundle.min.js',
+			'plugin-name-example',
+			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/example.min.js',
 			array( 'wp-i18n' ), // Dependencies.
 			PLUGIN_NAME_PLUGIN_VERSION,
 			true // Load in footer.
 		);
 
-		// Set script translations.
 		wp_set_script_translations(
-			'plugin-name-bundle',
-			'plugin-name',
-			PLUGIN_NAME_PLUGIN_DIR_PATH . 'i18n/languages'
-		);
-
-		// Enqueue the static CSS.
-		wp_enqueue_style(
-			'plugin-name-static',
-			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/static/example-css.min.css',
-			array(),
-			PLUGIN_NAME_PLUGIN_VERSION
-		);
-
-		// Enqueue the static JavaScript.
-		wp_enqueue_script(
-			'plugin-name-static',
-			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/static/example-js.min.js',
-			array( 'wp-i18n' ), // Dependencies.
-			PLUGIN_NAME_PLUGIN_VERSION,
-			true // Load in footer.
-		);
-
-		// Set script translations.
-		wp_set_script_translations(
-			'plugin-name-static',
+			'plugin-name-example',
 			'plugin-name',
 			PLUGIN_NAME_PLUGIN_DIR_PATH . 'i18n/languages'
 		);
