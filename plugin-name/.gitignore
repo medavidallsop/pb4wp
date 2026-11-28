@@ -16,5 +16,6 @@ node_modules/
 vendor/
 vendor-prefixed/
 
-# Ignore PHPUnit cache.
+# Ignore PHPUnit / PHPStan caches.
 .phpunit.result.cache
+.phpstan.cache/

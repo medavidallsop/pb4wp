@@ -1,11 +1,13 @@
 <?php
 
-$readme_file = 'readme.txt';
-$plugin_file = 'plugin-name.php';
+$readme_file            = 'readme.txt';
+$plugin_file            = 'plugin-name.php';
+$phpstan_bootstrap_file = 'tests/phpstan/bootstrap.php';
 
 // Read file contents.
-$plugin_content = file_get_contents( $plugin_file );
-$readme_content = file_get_contents( $readme_file );
+$plugin_content            = file_get_contents( $plugin_file );
+$readme_content            = file_get_contents( $readme_file );
+$phpstan_bootstrap_content = file_get_contents( $phpstan_bootstrap_file );
 
 // ============================================================================
 // EXTRACTION
@@ -129,6 +131,14 @@ if ( ! $composer_data || ! isset( $composer_data['version'] ) ) {
 }
 $composer_version = $composer_data['version'];
 
+// Extract require.php from composer.json (e.g. ">=7.4" -> "7.4").
+$composer_require_php = null;
+if ( isset( $composer_data['require']['php'] ) ) {
+	if ( preg_match( '/(\d+\.\d+)/', (string) $composer_data['require']['php'], $matches ) ) {
+		$composer_require_php = $matches[1];
+	}
+}
+
 // Extract version from package.json.
 $package_file    = 'package.json';
 $package_content = file_get_contents( $package_file );
@@ -138,6 +148,13 @@ if ( ! $package_data || ! isset( $package_data['version'] ) ) {
 	exit( 1 );
 }
 $package_version = $package_data['version'];
+
+// Extract PLUGIN_*_VERSION stub from PHPStan bootstrap.
+if ( ! preg_match( "/define\s*\(\s*'[^']*PLUGIN_VERSION'\s*,\s*'([^']+)'/", $phpstan_bootstrap_content, $matches ) ) {
+	fwrite( STDERR, "❌ Could not find PLUGIN_*_VERSION define in $phpstan_bootstrap_file\n" );
+	exit( 1 );
+}
+$phpstan_bootstrap_version = $matches[1];
 
 // ============================================================================
 // COMPARISONS
@@ -161,6 +178,10 @@ if ( $base_version !== $composer_version ) {
 }
 if ( $base_version !== $package_version ) {
 	fwrite( STDERR, "$mismatch_prefix != package.json version ($package_version)\n" );
+	$ok = false;
+}
+if ( $base_version !== $phpstan_bootstrap_version ) {
+	fwrite( STDERR, "$mismatch_prefix != $phpstan_bootstrap_file PLUGIN_*_VERSION ($phpstan_bootstrap_version)\n" );
 	$ok = false;
 }
 
@@ -187,6 +208,10 @@ if ( $plugin_requires_php !== $readme_requires_php ) {
 }
 if ( null !== $composer_scoped_php && $plugin_requires_php !== $composer_scoped_php ) {
 	fwrite( STDERR, "❌ Requires PHP mismatch: plugin header ($plugin_requires_php) != composer-scoped.json platform PHP ($composer_scoped_php)\n" );
+	$ok = false;
+}
+if ( null !== $composer_require_php && $plugin_requires_php !== $composer_require_php ) {
+	fwrite( STDERR, "❌ Requires PHP mismatch: plugin header ($plugin_requires_php) != composer.json require.php ($composer_require_php)\n" );
 	$ok = false;
 }
 if ( null !== $phpcs_php_min ) {
@@ -225,9 +250,13 @@ if ( null !== $plugin_tested_up_to && null !== $readme_tested_up_to ) {
 
 if ( $ok ) {
 	echo "✅ All versions match: $base_version\n";
+	echo "✅ $phpstan_bootstrap_file PLUGIN_*_VERSION matches: $phpstan_bootstrap_version\n";
 	echo "✅ Requires PHP matches: $plugin_requires_php\n";
 	if ( null !== $composer_scoped_php ) {
 		echo "✅ composer-scoped.json platform PHP matches: $composer_scoped_php\n";
+	}
+	if ( null !== $composer_require_php ) {
+		echo "✅ composer.json require.php matches: $composer_require_php\n";
 	}
 	if ( null !== $phpcs_php_min ) {
 		$range_display = $phpcs_php_min;

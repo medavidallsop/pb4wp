@@ -6,6 +6,7 @@
 		"build:i18n": "pnpm run build && composer run-script i18n-makepot && composer run-script i18n-updatepo && composer run-script i18n-makemo && composer run-script i18n-makejson",
 		"phpcs:check": "composer run-script phpcs-check",
 		"phpcs:fix": "composer run-script phpcs-fix",
+		"phpstan:check": "composer run-script phpstan",
 		"phpunit:check": "composer run-script phpunit",
 		"prettier:check": "pnpm prettier --check .",
 		"prettier:fix": "pnpm prettier --write .",
@@ -14,7 +15,7 @@
 		"version:check": "composer run-script version-check",
 		"version:wp:check": "composer run-script version-wp-check",
 		"zip": "pnpm run build:i18n && composer install --no-dev --optimize-autoloader && composer run-script zip && composer install",
-		"zip:release": "pnpm run phpcs:check && pnpm run prettier:check && pnpm run phpunit:check && pnpm run readme:update && pnpm run version:check && pnpm run version:wp:check && pnpm run build:i18n && composer install --no-dev --optimize-autoloader && composer run-script zip && composer install"
+		"zip:release": "pnpm run phpcs:check && pnpm run phpstan:check && pnpm run prettier:check && pnpm run phpunit:check && pnpm run readme:update && pnpm run version:check && pnpm run version:wp:check && pnpm run build:i18n && composer install --no-dev --optimize-autoloader && composer run-script zip && composer install"
 	},
 	"packageManager": "pnpm@9.15.4+sha512.b2dc20e2fc72b3e18848459b37359a32064663e5627a51e4c74b2c29dd8e8e0491483c3abb40789cfd578bf362fb6ba8261b05f0387d76792ed6e23ea3b1b6a0",
 	"devDependencies": {

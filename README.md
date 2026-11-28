@@ -24,7 +24,7 @@ A POSIX compliant operating system (e.g. macOS, Linux) is assumed. If you're wor
 - Webpack asset pipeline (JS/CSS/SCSS → `/assets`, including watch mode)
 - PNPM for Node dependencies; Composer for PHP
 - PHP Scoper via WPify for prefixed third-party PHP deps (`vendor-prefixed`)
-- PHPCS (WPCS), Prettier, PHPUnit + Brain Monkey
+- PHPCS (WPCS + PHPCompatibilityWP), PHPStan (WordPress + WooCommerce stubs), Prettier, PHPUnit + Brain Monkey
 - i18n: `.pot` / `.po` / `.mo` / JS `.json` generation
 - Zip packaging with `.distignore`, plus readme/version helper scripts
 
@@ -100,6 +100,8 @@ Add any required (non-dev) Composer dependencies to `composer-scoped.json`, and 
 
 PHPUnit and [Brain Monkey](https://brain-wp.github.io/BrainMonkey/) are set up for unit tests without a full WordPress install. See `tests/Example_Test.php` for a minimal harness example (it does not depend on `Example_Class`). Run `pnpm run phpunit:check` (or `composer phpunit`).
 
+PHPStan is configured in `phpstan.neon` (level 5) with WordPress and WooCommerce stubs. Plugin constants defined at runtime are stubbed for analysis in `tests/phpstan/bootstrap.php` (placeholder values; rename the constant names with the rest of the plugin — `version-check` keeps the stub version aligned). Run `pnpm run phpstan:check`.
+
 # Scripts
 
 There are several included PNPM scripts which can be run, some of which in turn run the associated Composer scripts. It is recommended to use these rather than the Composer scripts directly:
@@ -108,8 +110,9 @@ There are several included PNPM scripts which can be run, some of which in turn 
 |----------------------|----------------------------------------------------------------------------------------------------------------------------|---------------------------|
 | `build`              | Builds client assets via webpack.                                                                                          | `pnpm run build`          |
 | `build:i18n`         | Builds assets, then generates i18n files.                                                                                  | `pnpm run build:i18n`     |
-| `phpcs:check`        | Runs PHP CodeSniffer to check for coding standard violations, logged to phpcs-report.txt.                                  | `pnpm run phpcs:check`    |
+| `phpcs:check`        | Runs PHP CodeSniffer (WPCS + PHPCompatibilityWP) to check coding standards and PHP 7.4+ compatibility; logs to phpcs-report.txt. | `pnpm run phpcs:check`    |
 | `phpcs:fix`          | Runs PHP CodeSniffer (phpcbf) to automatically fix coding standard violations.                                             | `pnpm run phpcs:fix`      |
+| `phpstan:check`      | Runs PHPStan static analysis (WordPress + WooCommerce stubs).                                                              | `pnpm run phpstan:check`  |
 | `phpunit:check`      | Runs PHPUnit tests.                                                                                                        | `pnpm run phpunit:check`  |
 | `prettier:check`     | Checks code formatting using Prettier.                                                                                     | `pnpm run prettier:check` |
 | `prettier:fix`       | Fixes code formatting issues using Prettier.                                                                               | `pnpm run prettier:fix`   |
@@ -118,7 +121,7 @@ There are several included PNPM scripts which can be run, some of which in turn 
 | `version:wp:check`   | Checks the minimum WordPress version requirement is accurate based on use of core WordPress functions, classes, etc.       | `pnpm run version:wp:check` |
 | `watch`              | Watches `/client` and rebuilds `/assets` via webpack.                                                                      | `pnpm run watch`          |
 | `zip`                | Creates a zip file of the plugin.                                                                                          | `pnpm run zip`            |
-| `zip:release`        | Runs phpcs, Prettier, and PHPUnit checks, then updates readme.txt, checks versions, builds, and zips. Stops if any step fails. | `pnpm run zip:release` |
+| `zip:release`        | Runs phpcs, PHPStan, Prettier, and PHPUnit checks, then updates readme.txt, checks versions, builds, and zips. Stops if any step fails. | `pnpm run zip:release` |
 
 Amend/remove these scripts as required.
 

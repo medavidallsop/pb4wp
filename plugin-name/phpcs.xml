@@ -9,6 +9,9 @@
 		<exclude name="WordPress.Files.FileName" />
 	</rule>
 	<rule ref="WordPress-Docs"></rule>
+	<!-- PHP cross-version checks for the testVersion range above. -->
+	<rule ref="PHPCompatibilityWP"/>
+	<exclude-pattern>/\.phpstan\.cache/</exclude-pattern>
 	<exclude-pattern>/node_modules/</exclude-pattern>
 	<exclude-pattern>/tests/</exclude-pattern>
 	<exclude-pattern>/vendor/</exclude-pattern>

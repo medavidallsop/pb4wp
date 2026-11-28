@@ -1,0 +1,25 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 5
+	tmpDir: .phpstan.cache
+	paths:
+		- plugin-name.php
+		- uninstall.php
+		- src/
+	excludePaths:
+		- vendor/
+		- vendor-prefixed/
+		- tests/
+		- bin/
+		- node_modules/
+		- zip/
+	bootstrapFiles:
+		- tests/phpstan/bootstrap.php
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+	dynamicConstantNames:
+		- PLUGIN_NAME_PLUGIN_BASENAME
+		- PLUGIN_NAME_PLUGIN_DIR_PATH
+		- PLUGIN_NAME_PLUGIN_DIR_URL
+		- PLUGIN_NAME_PLUGIN_VERSION
