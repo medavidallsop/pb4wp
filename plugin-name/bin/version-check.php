@@ -2,11 +2,13 @@
 
 $readme_file            = 'readme.txt';
 $plugin_file            = 'plugin-name.php';
-$phpstan_bootstrap_file = 'tests/phpstan/bootstrap.php';
+$phpunit_bootstrap_file = 'tests/bootstrap.php';
+$phpstan_bootstrap_file = 'phpstan/bootstrap.php';
 
 // Read file contents.
 $plugin_content            = file_get_contents( $plugin_file );
 $readme_content            = file_get_contents( $readme_file );
+$phpunit_bootstrap_content = file_get_contents( $phpunit_bootstrap_file );
 $phpstan_bootstrap_content = file_get_contents( $phpstan_bootstrap_file );
 
 // ============================================================================
@@ -149,6 +151,13 @@ if ( ! $package_data || ! isset( $package_data['version'] ) ) {
 }
 $package_version = $package_data['version'];
 
+// Extract PLUGIN_*_VERSION stub from PHPUnit bootstrap.
+if ( ! preg_match( "/define\s*\(\s*'[^']*PLUGIN_VERSION'\s*,\s*'([^']+)'/", $phpunit_bootstrap_content, $matches ) ) {
+	fwrite( STDERR, "❌ Could not find PLUGIN_*_VERSION define in $phpunit_bootstrap_file\n" );
+	exit( 1 );
+}
+$phpunit_bootstrap_version = $matches[1];
+
 // Extract PLUGIN_*_VERSION stub from PHPStan bootstrap.
 if ( ! preg_match( "/define\s*\(\s*'[^']*PLUGIN_VERSION'\s*,\s*'([^']+)'/", $phpstan_bootstrap_content, $matches ) ) {
 	fwrite( STDERR, "❌ Could not find PLUGIN_*_VERSION define in $phpstan_bootstrap_file\n" );
@@ -178,6 +187,10 @@ if ( $base_version !== $composer_version ) {
 }
 if ( $base_version !== $package_version ) {
 	fwrite( STDERR, "$mismatch_prefix != package.json version ($package_version)\n" );
+	$ok = false;
+}
+if ( $base_version !== $phpunit_bootstrap_version ) {
+	fwrite( STDERR, "$mismatch_prefix != $phpunit_bootstrap_file PLUGIN_*_VERSION ($phpunit_bootstrap_version)\n" );
 	$ok = false;
 }
 if ( $base_version !== $phpstan_bootstrap_version ) {
@@ -250,6 +263,7 @@ if ( null !== $plugin_tested_up_to && null !== $readme_tested_up_to ) {
 
 if ( $ok ) {
 	echo "✅ All versions match: $base_version\n";
+	echo "✅ $phpunit_bootstrap_file PLUGIN_*_VERSION matches: $phpunit_bootstrap_version\n";
 	echo "✅ $phpstan_bootstrap_file PLUGIN_*_VERSION matches: $phpstan_bootstrap_version\n";
 	echo "✅ Requires PHP matches: $plugin_requires_php\n";
 	if ( null !== $composer_scoped_php ) {

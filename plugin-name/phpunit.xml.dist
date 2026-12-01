@@ -8,8 +8,11 @@
 	convertDeprecationsToExceptions="true"
 >
 	<testsuites>
-		<testsuite name="Plugin Name">
-			<directory suffix="_Test.php">tests</directory>
+		<testsuite name="Unit">
+			<directory suffix="_Test.php">tests/unit</directory>
+		</testsuite>
+		<testsuite name="Integration">
+			<directory suffix="_Test.php">tests/integration</directory>
 		</testsuite>
 	</testsuites>
 	<coverage>

@@ -5,6 +5,7 @@
 # Ignore specific development/build directories (root).
 /bin
 /client
+/phpstan
 /tests
 /zip
 

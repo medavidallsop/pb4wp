@@ -98,9 +98,19 @@ Add any required (non-dev) Composer dependencies to `composer-scoped.json`, and 
 
 ## Tests
 
-PHPUnit and [Brain Monkey](https://brain-wp.github.io/BrainMonkey/) are set up for unit tests without a full WordPress install. See `tests/Example_Test.php` for a minimal harness example (it does not depend on `Example_Class`). Run `pnpm run phpunit:check` (or `composer phpunit`).
+PHPUnit is configured with two suites so unit and WordPress-loaded tests stay separate as the plugin grows:
 
-PHPStan is configured in `phpstan.neon` (level 5) with WordPress and WooCommerce stubs. Plugin constants defined at runtime are stubbed for analysis in `tests/phpstan/bootstrap.php` (placeholder values; rename the constant names with the rest of the plugin — `version-check` keeps the stub version aligned). Run `pnpm run phpstan:check`.
+| Path | Purpose |
+|------|---------|
+| `tests/unit/` | Isolated unit tests with [Brain Monkey](https://brain-wp.github.io/BrainMonkey/) — no WordPress install required. Put most plugin tests here. |
+| `tests/integration/` | Reserved for integration tests that need a real WordPress bootstrap/database. Empty by default; add tests here when you need end-to-end WP behaviour. |
+| `tests/bootstrap.php` | Shared PHPUnit bootstrap (defines plugin constants for tests). |
+
+See `tests/unit/Example_Test.php` for a minimal harness example (it does not depend on `Example_Class`). Run `pnpm run phpunit:check` (or `composer phpunit`) to run both suites.
+
+## Static analysis (PHPStan)
+
+PHPStan is separate from PHPUnit — config lives in `phpstan.neon` (level 5) with WordPress and WooCommerce stubs. Runtime plugin constants are stubbed in `phpstan/bootstrap.php` (placeholder values; rename the constant names with the rest of the plugin). The same `PLUGIN_*_VERSION` stub is also defined in `tests/bootstrap.php` for PHPUnit — `version-check` keeps both aligned with the plugin version. Run `pnpm run phpstan:check`.
 
 # Scripts
 

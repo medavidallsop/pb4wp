@@ -2,7 +2,7 @@
 
 declare( strict_types = 1 );
 
-namespace VendorName\PluginName\Tests;
+namespace VendorName\PluginName\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;

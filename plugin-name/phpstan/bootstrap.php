@@ -4,7 +4,8 @@
  *
  * These are analysis stubs only (WordPress is not loaded here). The string values
  * below do not need to match a real site — leave them as-is unless you rename the
- * constants. PLUGIN_*_VERSION is checked by `version-check` against the plugin version.
+ * constants. PLUGIN_*_VERSION here and in `tests/bootstrap.php` is checked by
+ * `version-check` against the plugin version.
  *
  * @package PluginName
  */
