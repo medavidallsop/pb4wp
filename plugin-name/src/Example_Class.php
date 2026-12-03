@@ -40,19 +40,27 @@ class Example_Class {
 	 * @since 1.0.0
 	 */
 	public function enqueue_example(): void {
+		$asset_file = PLUGIN_NAME_PLUGIN_DIR_PATH . 'assets/example.asset.php';
+		$asset      = file_exists( $asset_file )
+			? require $asset_file
+			: array(
+				'dependencies' => array(),
+				'version'      => PLUGIN_NAME_PLUGIN_VERSION,
+			);
+
 		wp_enqueue_style(
 			'plugin-name-example',
-			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/example.min.css',
+			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/example.css',
 			array(),
-			PLUGIN_NAME_PLUGIN_VERSION
+			$asset['version']
 		);
 
 		wp_enqueue_script(
 			'plugin-name-example',
-			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/example.min.js',
-			array( 'wp-i18n' ), // Dependencies.
-			PLUGIN_NAME_PLUGIN_VERSION,
-			true // Load in footer.
+			PLUGIN_NAME_PLUGIN_DIR_URL . 'assets/example.js',
+			$asset['dependencies'],
+			$asset['version'],
+			true
 		);
 
 		wp_set_script_translations(

@@ -12,6 +12,7 @@
 	<!-- PHP cross-version checks for the testVersion range above. -->
 	<rule ref="PHPCompatibilityWP"/>
 	<exclude-pattern>/\.phpstan\.cache/</exclude-pattern>
+	<exclude-pattern>/assets/</exclude-pattern>
 	<exclude-pattern>/node_modules/</exclude-pattern>
 	<exclude-pattern>/phpstan/</exclude-pattern>
 	<exclude-pattern>/tests/</exclude-pattern>

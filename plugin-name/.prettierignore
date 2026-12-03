@@ -1,7 +1,12 @@
 # See default ignore list: https://prettier.io/docs/ignore#ignoring-files-prettierignore.
 
-# Ignore minified files in the assets folder (and its subfolders).
-assets/**/*.min.*
+# Ignore built files in the assets folder.
+assets/
+
+# Ignore lockfiles.
+composer.lock
+composer-scoped.lock
+pnpm-lock.yaml
 
 # Ignore vendor directories (anywhere).
 **/vendor

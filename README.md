@@ -11,17 +11,15 @@ Clone and rename it when starting something new, or lift the parts you want.
 A POSIX compliant operating system (e.g. macOS, Linux) is assumed. If you're working on a Windows machine, the recommended approach is to use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) (available since Windows 10).
 
 - [Composer](https://getcomposer.org/doc/00-intro.md)
-- [Node.js](https://nodejs.org/en)
+- [Node.js](https://nodejs.org/en) (LTS)
 - [PHP](https://www.php.net/manual/en/install.php)
 - [PNPM](https://pnpm.io/installation)
-- [WP-CLI](https://wp-cli.org/#installing) (as some included scripts use the `wp` command)
-
-<small>*\* Some scripts included may require a recent PHP version.*</small>
+- [WP-CLI](https://wp-cli.org/#installing) (used by the i18n and zip scripts)
 
 # Features
 
 - PSR-4 autoloading, strict typing, and namespaced PHP
-- Webpack asset pipeline (JS/CSS/SCSS → `/assets`, including watch mode)
+- Asset pipeline via `@wordpress/scripts` (JS/JSX/CSS/SCSS → `/assets` with `.asset.php` dependency manifests, RTL CSS, and watch mode)
 - PNPM for Node dependencies; Composer for PHP
 - PHP Scoper via WPify for prefixed third-party PHP deps (`vendor-prefixed`)
 - PHPCS (WPCS + PHPCompatibilityWP), PHPStan (WordPress + WooCommerce stubs), Prettier, PHPUnit + Brain Monkey
@@ -65,15 +63,23 @@ After the installation steps, you'll see various files; some of these are dev fi
 
 # Assets
 
-Source files live in `client/`. Webpack compiles them into `assets/` for enqueueing.
+Source files live in `client/`. `@wordpress/scripts` (extending its default webpack config in `webpack.config.js`) compiles them into `assets/` for enqueueing, supporting modern JS, JSX/React, CSS, and SCSS.
 
-The included example is intentionally small: `client/example.js` imports `client/example.scss`. That one webpack entry builds `assets/example.js` / `example.min.js` and `assets/example.css` / `example.min.css`.
+The included example is intentionally small: `client/example.js` imports `@wordpress/i18n` and `client/example.scss`. That one entry builds `assets/example.js`, `assets/example.css`, `assets/example-rtl.css`, and `assets/example.asset.php`.
 
-To add another front-end asset, add a file under `client/`, register it in the `entries` object in `webpack.config.js`, and enqueue the matching file from `assets/`. You can import CSS/SCSS (or packages) from JS, or use a CSS/SCSS file as its own entry.
+To add another front-end or admin asset, add a file under `client/`, register it in the `entries` object in `webpack.config.js`, and enqueue the matching file from `assets/` using the generated `*.asset.php` file for its `dependencies` and `version` (see `src/Example_Class.php`). You can import CSS/SCSS (or packages) from JS, or use a CSS/SCSS file as its own entry.
 
-Enqueue the `.min` builds in production. Non-min JS siblings exist so `wp i18n make-pot` / `make-json` can extract and match script translations (`make-pot` ignores `*.min.js`).
+`assets/images/` is preserved on build for tracked static files (webpack also preserves `assets/fonts/` if you add one). Built JS/CSS/PHP files under `assets/` are gitignored.
 
-`assets/images/` is for tracked image (and similar) files — webpack does not delete it on compile. Built JS/CSS under `assets/` are gitignored.
+## Blocks
+
+Block auto-discovery is enabled out of the box (`--webpack-src-dir=client`). To add a Gutenberg block, create a subfolder under `client/blocks/` (e.g. `client/blocks/my-block/`) containing a `block.json` and its JS/SCSS/PHP files. `@wordpress/scripts` will automatically compile it into `assets/blocks/my-block/` alongside your manual entries in `webpack.config.js`.
+
+Register the compiled block in PHP on `init`:
+
+```php
+register_block_type( PLUGIN_NAME_PLUGIN_DIR_PATH . 'assets/blocks/my-block' );
+```
 
 # PHP
 
@@ -118,7 +124,7 @@ There are several included PNPM scripts which can be run, some of which in turn 
 
 | Command              | Description                                                                                                                | Usage                     |
 |----------------------|----------------------------------------------------------------------------------------------------------------------------|---------------------------|
-| `build`              | Builds client assets via webpack.                                                                                          | `pnpm run build`          |
+| `build`              | Builds client assets via `@wordpress/scripts`.                                                                             | `pnpm run build`          |
 | `build:i18n`         | Builds assets, then generates i18n files.                                                                                  | `pnpm run build:i18n`     |
 | `phpcs:check`        | Runs PHP CodeSniffer (WPCS + PHPCompatibilityWP) to check coding standards and PHP 7.4+ compatibility; logs to phpcs-report.txt. | `pnpm run phpcs:check`    |
 | `phpcs:fix`          | Runs PHP CodeSniffer (phpcbf) to automatically fix coding standard violations.                                             | `pnpm run phpcs:fix`      |
@@ -129,7 +135,7 @@ There are several included PNPM scripts which can be run, some of which in turn 
 | `readme:update`      | Updates readme.txt "Tested up to" to latest WordPress version and replaces changelog date placeholder 0000-00-00 to today. | `pnpm run readme:update`  |
 | `version:check`      | Checks for matching version numbers in plugin header, readme.txt, etc.                                                     | `pnpm run version:check`  |
 | `version:wp:check`   | Checks the minimum WordPress version requirement is accurate based on use of core WordPress functions, classes, etc.       | `pnpm run version:wp:check` |
-| `watch`              | Watches `/client` and rebuilds `/assets` via webpack.                                                                      | `pnpm run watch`          |
+| `watch`              | Watches `/client` and rebuilds `/assets` via `@wordpress/scripts`.                                                         | `pnpm run watch`          |
 | `zip`                | Creates a zip file of the plugin.                                                                                          | `pnpm run zip`            |
 | `zip:release`        | Runs phpcs, PHPStan, Prettier, and PHPUnit checks, then updates readme.txt, checks versions, builds, and zips. Stops if any step fails. | `pnpm run zip:release` |
 
