@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
  *
  * Replace this with tests for your own plugin code. This example only proves
  * Brain Monkey can stub WordPress functions (here: __()) without loading WP
- * or any plugin classes — safe to keep or delete when you remove Example_Class.
+ * or any plugin classes - safe to keep or delete when you remove Example_Class.
  *
  * @since 1.0.0
  */

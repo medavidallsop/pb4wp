@@ -2,7 +2,7 @@
 
 # Plugin Boilerplate for WordPress (PB4WP)
 
-This is the boilerplate I use to build and maintain my own WordPress plugins. It is public in case it is useful for your projects too — it reflects how I like to work, not a one-size-fits-all starter for every plugin author.
+This is the boilerplate I use to build and maintain my own WordPress plugins. It is public in case it is useful for your projects too - it reflects how I like to work, not a one-size-fits-all starter for every plugin author.
 
 Clone and rename it when starting something new, or lift the parts you want.
 
@@ -108,7 +108,7 @@ PHPUnit is configured with two suites so unit and WordPress-loaded tests stay se
 
 | Path | Purpose |
 |------|---------|
-| `tests/unit/` | Isolated unit tests with [Brain Monkey](https://brain-wp.github.io/BrainMonkey/) — no WordPress install required. Put most plugin tests here. |
+| `tests/unit/` | Isolated unit tests with [Brain Monkey](https://brain-wp.github.io/BrainMonkey/) - no WordPress install required. Put most plugin tests here. |
 | `tests/integration/` | Reserved for integration tests that need a real WordPress bootstrap/database. Empty by default; add tests here when you need end-to-end WP behaviour. |
 | `tests/bootstrap.php` | Shared PHPUnit bootstrap (defines plugin constants for tests). |
 
@@ -116,7 +116,7 @@ See `tests/unit/Example_Test.php` for a minimal harness example (it does not dep
 
 ## Static analysis (PHPStan)
 
-PHPStan is separate from PHPUnit — config lives in `phpstan.neon` (level 5) with WordPress and WooCommerce stubs. Runtime plugin constants are stubbed in `phpstan/bootstrap.php` (placeholder values; rename the constant names with the rest of the plugin). The same `PLUGIN_*_VERSION` stub is also defined in `tests/bootstrap.php` for PHPUnit — `version-check` keeps both aligned with the plugin version. Run `pnpm run phpstan:check`.
+PHPStan is separate from PHPUnit - config lives in `phpstan.neon` (level 5) with WordPress and WooCommerce stubs. Runtime plugin constants are stubbed in `phpstan/bootstrap.php` (placeholder values; rename the constant names with the rest of the plugin). The same `PLUGIN_*_VERSION` stub is also defined in `tests/bootstrap.php` for PHPUnit - `version-check` keeps both aligned with the plugin version. Run `pnpm run phpstan:check`.
 
 # Scripts
 
