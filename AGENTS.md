@@ -1,6 +1,6 @@
 # Conventions
 
-This file is the shared baseline for plugins built from Plugin Boilerplate for WordPress (PB4WP).
+This file is the shared baseline for plugins built from Plugin Boilerplate for WordPress (PB4WP). It lives as `AGENTS.md` so coding agents pick it up automatically.
 
 Downstream plugins should follow these conventions where practical. Prefer matching PB4WP structure and tooling over inventing a parallel layout. Document a deliberate exception in that plugin only when it must diverge.
 
@@ -36,6 +36,8 @@ When changing a downstream plugin, stay compatible with the PB4WP script/tooling
 
 Do not introduce a second competing build or test stack without a strong reason.
 
+Exclude `AGENTS.md` from release zips via `.distignore` (development-only; not a runtime plugin file).
+
 ## Copy and punctuation
 
 User-facing copy should use plain ASCII hyphens (`-`), not typographic dashes:
@@ -62,11 +64,12 @@ Code comments may use ASCII hyphens for the same consistency. Do not “prettify
 
 ## Documentation in downstream plugins
 
-Downstream plugins should include a short `CONVENTIONS.md` that:
+Downstream plugins should include a short `AGENTS.md` that:
 
 1. States the plugin is built on / aligned with PB4WP
 2. Points maintainers to this file (or the PB4WP repo) as the baseline
 3. Avoids duplicating the full rule set
+4. Is listed in that plugin’s `.distignore` so it is not shipped in the zip
 
 Keep plugin-specific process notes elsewhere (README, issues, PR descriptions). Do not fork a second long style guide inside each plugin unless the divergence is large and intentional.
 

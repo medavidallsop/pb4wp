@@ -32,6 +32,10 @@ phpstan.neon
 phpunit.xml.dist
 webpack.config.js
 
+# Ignore agent / maintainer docs (not shipped with the plugin).
+AGENTS.md
+
+
 # Ignore OS-generated or temporary files (anywhere).
 .DS_Store
 Thumbs.db

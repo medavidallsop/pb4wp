@@ -10,7 +10,7 @@ Clone and rename it when starting something new, or lift the parts you want.
 
 PB4WP is also the structural and convention baseline for my other WordPress plugins. Downstream plugins should follow this repo’s layout and practices where practical (tooling, folder structure, copy style, and so on).
 
-Shared rules live in [`CONVENTIONS.md`](./CONVENTIONS.md). Downstream plugins keep a short local `CONVENTIONS.md` that points here instead of copying the full policy.
+Shared rules live in [`AGENTS.md`](./AGENTS.md). Downstream plugins keep a short local `AGENTS.md` that points here instead of copying the full policy.
 
 # Requirements
 
