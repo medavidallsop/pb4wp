@@ -6,6 +6,12 @@ This is the boilerplate I use to build and maintain my own WordPress plugins. It
 
 Clone and rename it when starting something new, or lift the parts you want.
 
+# Conventions
+
+PB4WP is also the structural and convention baseline for my other WordPress plugins. Downstream plugins should follow this repo’s layout and practices where practical (tooling, folder structure, copy style, and so on).
+
+Shared rules live in [`CONVENTIONS.md`](./CONVENTIONS.md). Downstream plugins keep a short local `CONVENTIONS.md` that points here instead of copying the full policy.
+
 # Requirements
 
 A POSIX compliant operating system (e.g. macOS, Linux) is assumed. If you're working on a Windows machine, the recommended approach is to use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) (available since Windows 10).
