@@ -100,7 +100,7 @@ General and lifecycle-based code examples are included. Amend or remove these as
 | `src/Lifecycle/Deactivator.php` | Can be used for deactivation, e.g., clearing scheduled hooks.   |
 | `src/Lifecycle/Installer.php`   | Can be used for installation, e.g., creating database tables.   |
 | `src/Lifecycle/Updater.php`     | Can be used for updating, e.g., add a new option.               |
-| `uninstall.php`                 | For uninstall scripts, e.g., delete database tables.            |
+| `src/Lifecycle/Uninstaller.php` | Cleanup on delete via `Uninstaller::run()` (no root `uninstall.php`). |
 
 The classes are autoloaded by Composer and get instantiated from your renamed `plugin-name.php`.
 

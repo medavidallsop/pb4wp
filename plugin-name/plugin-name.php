@@ -29,6 +29,7 @@ use VendorName\PluginName\Example_Class;
 use VendorName\PluginName\Lifecycle\Activator;
 use VendorName\PluginName\Lifecycle\Deactivator;
 use VendorName\PluginName\Lifecycle\Installer;
+use VendorName\PluginName\Lifecycle\Uninstaller;
 use VendorName\PluginName\Lifecycle\Updater;
 
 if ( ! class_exists( 'Plugin_Name' ) ) {
@@ -105,6 +106,7 @@ if ( ! class_exists( 'Plugin_Name' ) ) {
 		private function init_hooks(): void {
 			register_activation_hook( __FILE__, array( Activator::class, 'activate' ) );
 			register_deactivation_hook( __FILE__, array( Deactivator::class, 'deactivate' ) );
+			register_uninstall_hook( __FILE__, array( Uninstaller::class, 'run' ) );
 			add_action( 'init', array( $this, 'load_textdomain' ) );
 			add_action( 'init', array( $this, 'install_or_update' ) ); // After load_textdomain as i18n strings maybe needed in install/update tasks.
 		}
