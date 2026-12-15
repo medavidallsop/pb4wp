@@ -4,10 +4,7 @@ declare( strict_types = 1 );
 
 namespace VendorName\PluginName\Tests\Unit;
 
-use Brain\Monkey;
 use Brain\Monkey\Functions;
-use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
-use PHPUnit\Framework\TestCase;
 
 /**
  * Example Brain Monkey unit test.
@@ -18,29 +15,7 @@ use PHPUnit\Framework\TestCase;
  *
  * @since 1.0.0
  */
-class Example_Test extends TestCase {
-
-	use MockeryPHPUnitIntegration;
-
-	/**
-	 * Set up before each test.
-	 *
-	 * @return void
-	 */
-	protected function setUp(): void {
-		parent::setUp();
-		Monkey\setUp();
-	}
-
-	/**
-	 * Tear down after each test.
-	 *
-	 * @return void
-	 */
-	protected function tearDown(): void {
-		Monkey\tearDown();
-		parent::tearDown();
-	}
+class Example_Test extends Test_Case {
 
 	/**
 	 * WordPress functions can be stubbed for isolated unit tests.

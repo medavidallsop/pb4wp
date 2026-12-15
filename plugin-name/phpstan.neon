@@ -6,7 +6,6 @@ parameters:
 	tmpDir: .phpstan.cache
 	paths:
 		- plugin-name.php
-		- uninstall.php
 		- src/
 	excludePaths:
 		- vendor/

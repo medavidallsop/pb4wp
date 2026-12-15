@@ -16,6 +16,10 @@ if ( ! defined( 'PLUGIN_NAME_PLUGIN_BASENAME' ) ) {
 	define( 'PLUGIN_NAME_PLUGIN_BASENAME', 'plugin-name/plugin-name.php' );
 }
 
+if ( ! defined( 'PLUGIN_NAME_PLUGIN_DIR_PATH' ) ) {
+	define( 'PLUGIN_NAME_PLUGIN_DIR_PATH', dirname( __DIR__ ) . '/' );
+}
+
 if ( ! defined( 'PLUGIN_NAME_PLUGIN_DIR_URL' ) ) {
 	define( 'PLUGIN_NAME_PLUGIN_DIR_URL', 'http://example.com/wp-content/plugins/plugin-name/' );
 }

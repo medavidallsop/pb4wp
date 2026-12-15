@@ -12,6 +12,8 @@ PB4WP is also the structural and convention baseline for my other WordPress plug
 
 Shared rules live in [`AGENTS.md`](./AGENTS.md) at the repo root. The starter under `plugin-name/` includes a short local [`AGENTS.md`](./plugin-name/AGENTS.md) that points here (and stays out of release zips via `.distignore`). Downstream plugins keep the same thin file instead of copying the full policy.
 
+Each thin `AGENTS.md` should include an **Exceptions** section. Use a short placeholder when there are none yet. List only deliberate divergences from PB4WP there (for example a licensing SDK that owns uninstall, unscoped vendor deps, or an extra root bootstrap file). Do not restate the full baseline.
+
 # Requirements
 
 A POSIX compliant operating system (e.g. macOS, Linux) is assumed. If you're working on a Windows machine, the recommended approach is to use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) (available since Windows 10).
@@ -31,6 +33,7 @@ A POSIX compliant operating system (e.g. macOS, Linux) is assumed. If you're wor
 - PHPCS (WPCS + PHPCompatibilityWP), PHPStan (WordPress + WooCommerce stubs), Prettier, PHPUnit + Brain Monkey
 - i18n: `.pot` / `.po` / `.mo` / JS `.json` generation
 - Zip packaging with `.distignore`, plus readme/version helper scripts
+- Optional WordPress Playground `blueprint.json` (wp.org Try / Playground)
 
 # Installation
 
@@ -51,6 +54,8 @@ A POSIX compliant operating system (e.g. macOS, Linux) is assumed. If you're wor
 | `Vendor Name`  | `Example Vendor` |
 | `VendorName`   | `ExampleVendor`  |
 | `vendor-name`  | `example-vendor` |
+
+The `plugin-name` replacement also updates `blueprint.json` (plugin slug). After rename, set `landingPage` if your plugin has an admin screen other than the Plugins list.
 
 3. Modify your renamed `plugin-name.php` to your requirements, e.g., plugin URI, description, etc.
 
@@ -115,10 +120,17 @@ PHPUnit is configured with two suites so unit and WordPress-loaded tests stay se
 | Path | Purpose |
 |------|---------|
 | `tests/unit/` | Isolated unit tests with [Brain Monkey](https://brain-wp.github.io/BrainMonkey/) - no WordPress install required. Put most plugin tests here. |
+| `tests/unit/Test_Case.php` | Shared base test case (Brain Monkey `setUp` / `tearDown`). Extend this in unit tests. |
 | `tests/integration/` | Reserved for integration tests that need a real WordPress bootstrap/database. Empty by default; add tests here when you need end-to-end WP behaviour. |
-| `tests/bootstrap.php` | Shared PHPUnit bootstrap (defines plugin constants for tests). |
+| `tests/bootstrap.php` | Shared PHPUnit bootstrap (defines plugin constants for tests; `*_PLUGIN_DIR_PATH` uses the real plugin directory). |
 
 See `tests/unit/Example_Test.php` for a minimal harness example (it does not depend on `Example_Class`). Run `pnpm run phpunit:check` (or `composer phpunit`) to run both suites.
+
+## WordPress Playground blueprint
+
+`blueprint.json` is a minimal [WordPress Playground](https://developer.wordpress.org/playground/blueprints) blueprint: log in, install the plugin from wordpress.org by slug, and activate it. It is listed in `.distignore` so it is not shipped in the release zip.
+
+WordPress.org can use this for the plugin directory Try / Playground flow. If the plugin is not distributed on wordpress.org (or you do not need Playground), delete `blueprint.json`. After find-and-replace, the slug should already match; update `landingPage` when you add a real admin screen.
 
 ## Static analysis (PHPStan)
 
