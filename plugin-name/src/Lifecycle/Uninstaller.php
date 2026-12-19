@@ -21,7 +21,7 @@ class Uninstaller {
 	 * @return void
 	 * @since 1.0.0
 	 */
-	public static function run(): void {
+	public static function uninstall(): void {
 		delete_option( 'plugin_name_version' );
 	}
 }

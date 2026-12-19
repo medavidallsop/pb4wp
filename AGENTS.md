@@ -23,7 +23,7 @@ Prefer the boilerplate layout unless there is a clear reason not to:
 - `blueprint.json` for WordPress Playground (optional; see README)
 - Root quality configs: `phpcs.xml`, `phpstan.neon`, `phpunit.xml.dist`, `package.json`, `composer.json`
 
-Keep lifecycle code under `src/Lifecycle/` when using the boilerplate pattern (`Activator`, `Deactivator`, `Installer`, `Updater`, `Uninstaller`). Uninstall cleanup belongs in `Uninstaller::run()` - do not use a root `uninstall.php`. Wire it with `register_uninstall_hook`, or with your licensing SDK’s uninstall callback when that SDK forbids `uninstall.php`. Keep third-party PHP deps scoped under `vendor-prefixed/` when the plugin uses PHP Scoper.
+Keep lifecycle code under `src/Lifecycle/` when using the boilerplate pattern (`Activator`, `Deactivator`, `Installer`, `Updater`, `Uninstaller`). Uninstall cleanup belongs in `Uninstaller::uninstall()` - do not use a root `uninstall.php`. Wire it with `register_uninstall_hook`, or with your licensing SDK’s uninstall callback when that SDK forbids `uninstall.php`. Keep third-party PHP deps scoped under `vendor-prefixed/` when the plugin uses PHP Scoper.
 
 ## Tooling and quality gates
 
