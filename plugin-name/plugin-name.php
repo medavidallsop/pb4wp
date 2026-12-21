@@ -107,26 +107,7 @@ if ( ! class_exists( 'Plugin_Name' ) ) {
 			register_activation_hook( __FILE__, array( Activator::class, 'activate' ) );
 			register_deactivation_hook( __FILE__, array( Deactivator::class, 'deactivate' ) );
 			register_uninstall_hook( __FILE__, array( Uninstaller::class, 'uninstall' ) );
-			add_action( 'init', array( $this, 'load_textdomain' ) );
-			add_action( 'init', array( $this, 'install_or_update' ) ); // After load_textdomain as i18n strings maybe needed in install/update tasks.
-		}
-
-		/**
-		 * Load plugin textdomain for translations.
-		 *
-		 * The load_plugin_textdomain function is not needed in WordPress v4.6+ for WordPress.org plugins (and v6.8+ for self-hosted).
-		 * It is still included here to ensure compatibility with older WordPress versions.
-		 * This will be flagged as an error by Plugin Check (https://wordpress.org/plugins/plugin-check/). You can remove it if you are not using it.
-		 *
-		 * @return void
-		 * @since 1.0.0
-		 */
-		public function load_textdomain(): void {
-			load_plugin_textdomain(
-				'plugin-name',
-				false,
-				dirname( plugin_basename( __FILE__ ) ) . '/i18n/languages/'
-			);
+			add_action( 'init', array( $this, 'install_or_update' ) );
 		}
 
 		/**
