@@ -33,6 +33,7 @@ When changing a downstream plugin, stay compatible with the PB4WP script/tooling
 - Composer for PHP
 - PHPCS (WPCS), PHPStan, Prettier, PHPUnit + Brain Monkey
 - i18n generation via the existing Composer/PNPM scripts
+- `version:wp:check` for PHP APIs (WP Since) and JavaScript/React requirements that WP Since cannot see
 - Zip packaging via `.distignore` and the zip scripts
 
 Do not introduce a second competing build or test stack without a strong reason.

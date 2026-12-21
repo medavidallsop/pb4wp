@@ -152,7 +152,7 @@ There are several included PNPM scripts which can be run, some of which in turn 
 | `prettier:fix`       | Fixes code formatting issues using Prettier.                                                                               | `pnpm run prettier:fix`   |
 | `readme:update`      | Updates readme.txt "Tested up to" to latest WordPress version and replaces changelog date placeholder 0000-00-00 to today. | `pnpm run readme:update`  |
 | `version:check`      | Checks for matching version numbers in plugin header, readme.txt, etc.                                                     | `pnpm run version:check`  |
-| `version:wp:check`   | Checks the minimum WordPress version requirement is accurate based on use of core WordPress functions, classes, etc.       | `pnpm run version:wp:check` |
+| `version:wp:check`   | Checks the minimum WordPress version against PHP APIs (WP Since) and JavaScript requirements such as `react-jsx-runtime` (WP 6.6) and `createRoot()` (WP 6.2). | `pnpm run version:wp:check` |
 | `watch`              | Watches `/client` and rebuilds `/assets` via `@wordpress/scripts`.                                                         | `pnpm run watch`          |
 | `zip`                | Creates a zip file of the plugin.                                                                                          | `pnpm run zip`            |
 | `zip:release`        | Runs phpcs, PHPStan, Prettier, and PHPUnit checks, then updates readme.txt, checks versions, builds, and zips. Stops if any step fails. | `pnpm run zip:release` |

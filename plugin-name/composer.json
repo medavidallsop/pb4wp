@@ -47,7 +47,7 @@
 			"php ./bin/version-check.php"
 		],
 		"version-wp-check": [
-			"php ./vendor/bin/wp-since check"
+			"php ./bin/version-wp-check.php"
 		],
 		"zip": [
 			"bash ./bin/zip.sh"
