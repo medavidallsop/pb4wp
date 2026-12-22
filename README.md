@@ -130,7 +130,7 @@ See `tests/unit/Example_Test.php` for a minimal harness example (it does not dep
 
 `blueprint.json` is a minimal [WordPress Playground](https://developer.wordpress.org/playground/blueprints) blueprint: log in, install the plugin from wordpress.org by slug, and activate it. It is listed in `.distignore` so it is not shipped in the release zip.
 
-WordPress.org can use this for the plugin directory Try / Playground flow. If the plugin is not distributed on wordpress.org (or you do not need Playground), delete `blueprint.json`. After find-and-replace, the slug should already match; update `landingPage` when you add a real admin screen.
+Keeping the file in the Git repo is not enough for the plugin directory Live Preview. Commit it to the WordPress.org SVN assets folder as `/assets/blueprints/blueprint.json` (the directory assets folder next to `trunk`, not the plugin `assets/` build output), then set Live Preview to public from the plugin Advanced view. See [Previews and Blueprints](https://developer.wordpress.org/plugins/wordpress-org/previews-and-blueprints/). If the plugin is not distributed on wordpress.org (or you do not need Playground), delete `blueprint.json`. After find-and-replace, the slug should already match; update `landingPage` when you add a real admin screen.
 
 ## Static analysis (PHPStan)
 
