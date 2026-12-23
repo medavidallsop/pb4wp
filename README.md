@@ -6,7 +6,7 @@ This is the boilerplate I use to build and maintain my own WordPress plugins. It
 
 Clone and rename it when starting something new, or lift the parts you want.
 
-# Conventions
+## Conventions
 
 PB4WP is also the structural and convention baseline for my other WordPress plugins. Downstream plugins should follow this repo’s layout and practices where practical (tooling, folder structure, copy style, and so on).
 
@@ -14,7 +14,7 @@ Shared rules live in [`AGENTS.md`](./AGENTS.md) at the repo root. The starter un
 
 Each thin `AGENTS.md` should include an **Exceptions** section. Use a short placeholder when there are none yet. List only deliberate divergences from PB4WP there (for example a licensing SDK that owns uninstall, unscoped vendor deps, or an extra root bootstrap file). Do not restate the full baseline.
 
-# Requirements
+## Requirements
 
 A POSIX compliant operating system (e.g. macOS, Linux) is assumed. If you're working on a Windows machine, the recommended approach is to use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) (available since Windows 10).
 
@@ -24,7 +24,7 @@ A POSIX compliant operating system (e.g. macOS, Linux) is assumed. If you're wor
 - [PNPM](https://pnpm.io/installation)
 - [WP-CLI](https://wp-cli.org/#installing) (used by the i18n and zip scripts)
 
-# Features
+## Features
 
 - PSR-4 autoloading, strict typing, and namespaced PHP
 - Asset pipeline via `@wordpress/scripts` (JS/JSX/CSS/SCSS → `/assets` with `.asset.php` dependency manifests, RTL CSS, and watch mode)
@@ -35,7 +35,7 @@ A POSIX compliant operating system (e.g. macOS, Linux) is assumed. If you're wor
 - Zip packaging with `.distignore`, plus readme/version helper scripts
 - Optional WordPress Playground `blueprint.json` (wp.org Try / Playground)
 
-# Installation
+## Installation
 
 1. Clone the repo, and rename the `plugin-name` folder, `plugin-name.php` and `/i18n/languages/plugin-name.pot` to your plugin name.
 
@@ -72,7 +72,7 @@ This will install the dependencies.
 
 After the installation steps, you'll see various files; some of these are dev files that won't end up in the final built zip. Some folders/files are only generated upon certain development scripts being run.
 
-# Assets
+## Assets
 
 Source files live in `client/`. `@wordpress/scripts` (extending its default webpack config in `webpack.config.js`) compiles them into `assets/` for enqueueing, supporting modern JS, JSX/React, CSS, and SCSS.
 
@@ -82,7 +82,7 @@ To add another front-end or admin asset, add a file under `client/`, register it
 
 `assets/images/` is preserved on build for tracked static files (webpack also preserves `assets/fonts/` if you add one). Built JS/CSS/PHP files under `assets/` are gitignored.
 
-## Blocks
+### Blocks
 
 Block auto-discovery is enabled out of the box (`--webpack-src-dir=client`). To add a Gutenberg block, create a subfolder under `client/blocks/` (e.g. `client/blocks/my-block/`) containing a `block.json` and its JS/SCSS/PHP files. `@wordpress/scripts` will automatically compile it into `assets/blocks/my-block/` alongside your manual entries in `webpack.config.js`.
 
@@ -92,9 +92,9 @@ Register the compiled block in PHP on `init`:
 register_block_type( PLUGIN_NAME_PLUGIN_DIR_PATH . 'assets/blocks/my-block' );
 ```
 
-# PHP
+## PHP
 
-## Examples
+### Examples
 
 General and lifecycle-based code examples are included. Amend or remove these as needed for your plugin.
 
@@ -109,11 +109,11 @@ General and lifecycle-based code examples are included. Amend or remove these as
 
 The classes are autoloaded by Composer and get instantiated from your renamed `plugin-name.php`.
 
-## Scoper
+### Scoper
 
 Add any required (non-dev) Composer dependencies to `composer-scoped.json`, and they will be automatically namespaced (e.g., `VendorName\PluginName\Scoped`) to avoid version clashes. [WPify Scoper](https://github.com/wpify/scoper) handles the scoping process behind the scenes. Prefixed packages land in `vendor-prefixed`, which [Plugin Check](https://wordpress.org/plugins/plugin-check/) 1.7.0+ ignores by default (along with `vendor_prefixed`).
 
-## Tests
+### Tests (PHPUnit)
 
 PHPUnit is configured with two suites so unit and WordPress-loaded tests stay separate as the plugin grows:
 
@@ -126,17 +126,11 @@ PHPUnit is configured with two suites so unit and WordPress-loaded tests stay se
 
 See `tests/unit/Example_Test.php` for a minimal harness example (it does not depend on `Example_Class`). Run `pnpm run phpunit:check` (or `composer phpunit`) to run both suites.
 
-## WordPress Playground blueprint
-
-`blueprint.json` is a minimal [WordPress Playground](https://developer.wordpress.org/playground/blueprints) blueprint: log in, install the plugin from wordpress.org by slug, and activate it. It is listed in `.distignore` so it is not shipped in the release zip.
-
-Keeping the file in the Git repo is not enough for the plugin directory Live Preview. Commit it to the WordPress.org SVN assets folder as `/assets/blueprints/blueprint.json` (the directory assets folder next to `trunk`, not the plugin `assets/` build output), then set Live Preview to public from the plugin Advanced view. See [Previews and Blueprints](https://developer.wordpress.org/plugins/wordpress-org/previews-and-blueprints/). If the plugin is not distributed on wordpress.org (or you do not need Playground), delete `blueprint.json`. After find-and-replace, the slug should already match; update `landingPage` when you add a real admin screen.
-
-## Static analysis (PHPStan)
+### Static Analysis (PHPStan)
 
 PHPStan is separate from PHPUnit - config lives in `phpstan.neon` (level 5) with WordPress and WooCommerce stubs. Runtime plugin constants are stubbed in `phpstan/bootstrap.php` (placeholder values; rename the constant names with the rest of the plugin). The same `PLUGIN_*_VERSION` stub is also defined in `tests/bootstrap.php` for PHPUnit - `version-check` keeps both aligned with the plugin version. Run `pnpm run phpstan:check`.
 
-# Scripts
+## Scripts
 
 There are several included PNPM scripts which can be run, some of which in turn run the associated Composer scripts. It is recommended to use these rather than the Composer scripts directly:
 
@@ -159,8 +153,14 @@ There are several included PNPM scripts which can be run, some of which in turn 
 
 Amend/remove these scripts as required.
 
-# Zip
+## Zip
 
 To generate a zip, run `pnpm run zip` or `pnpm run zip:release` script, see differences in the scripts section above; to exclude specific files/folders, add them to `.distignore`.
 
 The zip will be created in `/zip`. Note: The `build:i18n` script is run automatically before zipping.
+
+## WordPress Playground Blueprint
+
+`blueprint.json` is a minimal [WordPress Playground](https://developer.wordpress.org/playground/blueprints) blueprint: log in, install the plugin from wordpress.org by slug, and activate it. It is listed in `.distignore` so it is not shipped in the release zip.
+
+Keeping the file in the Git repo is not enough for the plugin directory Live Preview. Commit it to the WordPress.org SVN assets folder as `/assets/blueprints/blueprint.json` (the directory assets folder next to `trunk`, not the plugin `assets/` build output), then set Live Preview to public from the plugin Advanced view. See [Previews and Blueprints](https://developer.wordpress.org/plugins/wordpress-org/previews-and-blueprints/). If the plugin is not distributed on wordpress.org (or you do not need Playground), delete `blueprint.json`. After find-and-replace, the slug should already match; update `landingPage` when you add a real admin screen.
