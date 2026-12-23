@@ -78,7 +78,7 @@ $response = trim( fgets( $handle ) );
 fclose( $handle );
 
 if ( strtolower( $response ) !== 'y' && strtolower( $response ) !== 'yes' ) {
-	echo "❌ $readme update cancelled.\n";
+	echo "❌ $readme update canceled.\n";
 	exit( 0 );
 }
 

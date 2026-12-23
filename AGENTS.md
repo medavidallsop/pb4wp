@@ -23,7 +23,7 @@ Prefer the boilerplate layout unless there is a clear reason not to:
 - `blueprint.json` for WordPress Playground (optional; see README)
 - Root quality configs: `phpcs.xml`, `phpstan.neon`, `phpunit.xml.dist`, `package.json`, `composer.json`
 
-Keep lifecycle code under `src/Lifecycle/` when using the boilerplate pattern (`Activator`, `Deactivator`, `Installer`, `Updater`, `Uninstaller`). Uninstall cleanup belongs in `Uninstaller::uninstall()` - do not use a root `uninstall.php`. Wire it with `register_uninstall_hook`, or with your licensing SDK’s uninstall callback when that SDK forbids `uninstall.php`. Keep third-party PHP deps scoped under `vendor-prefixed/` when the plugin uses PHP Scoper.
+Keep lifecycle code under `src/Lifecycle/` when using the boilerplate pattern (`Activator`, `Deactivator`, `Installer`, `Updater`, `Uninstaller`). Uninstall cleanup belongs in `Uninstaller::uninstall()` - do not use a root `uninstall.php`. Wire it with `register_uninstall_hook`, or with your licensing SDK's uninstall callback when that SDK forbids `uninstall.php`. Keep third-party PHP deps scoped under `vendor-prefixed/` when the plugin uses PHP Scoper.
 
 ## Tooling and quality gates
 
@@ -40,7 +40,9 @@ Do not introduce a second competing build or test stack without a strong reason.
 
 Exclude `AGENTS.md` from release zips via `.distignore` (development-only; not a runtime plugin file).
 
-## Copy and punctuation
+## Copy, spelling, and punctuation
+
+Use US English spelling and wording (WordPress's source locale is `en_US`): for example `color`, `behavior`, `customize`, `organization`, `license` (noun and verb), `canceled`. Apply this to user-facing copy, translator strings, code comments, identifiers, and documentation.
 
 User-facing copy should use plain ASCII hyphens (`-`), not typographic dashes:
 
@@ -62,7 +64,7 @@ Prefer:
 
 Empty placeholders in tables may use `-` instead of `—`.
 
-Code comments may use ASCII hyphens for the same consistency. Do not “prettify” copy with Word-style punctuation.
+Code comments may use ASCII hyphens for the same consistency. Do not "prettify" copy with Word-style punctuation.
 
 ## Documentation in downstream plugins
 
@@ -72,7 +74,7 @@ Downstream plugins should include a short `AGENTS.md` that:
 2. Points maintainers to this file (or the PB4WP repo) as the baseline
 3. Avoids duplicating the full rule set
 4. Includes an **Exceptions** section (use a short placeholder when there are none yet)
-5. Is listed in that plugin’s `.distignore` so it is not shipped in the zip
+5. Is listed in that plugin's `.distignore` so it is not shipped in the zip
 
 Document only deliberate divergences in Exceptions (for example licensing SDK uninstall wiring, unscoped vendor deps, or extra root bootstrap files). Keep fuller process notes in the PB4WP README, issues, or PR descriptions. Do not fork a second long style guide inside each plugin unless the divergence is large and intentional.
 

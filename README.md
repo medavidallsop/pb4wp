@@ -8,7 +8,7 @@ Clone and rename it when starting something new, or lift the parts you want.
 
 ## Conventions
 
-PB4WP is also the structural and convention baseline for my other WordPress plugins. Downstream plugins should follow this repo’s layout and practices where practical (tooling, folder structure, copy style, and so on).
+PB4WP is also the structural and convention baseline for my other WordPress plugins. Downstream plugins should follow this repo's layout and practices where practical (tooling, folder structure, copy style, and so on).
 
 Shared rules live in [`AGENTS.md`](./AGENTS.md) at the repo root. The starter under `plugin-name/` includes a short local [`AGENTS.md`](./plugin-name/AGENTS.md) that points here (and stays out of release zips via `.distignore`). Downstream plugins keep the same thin file instead of copying the full policy.
 
@@ -121,7 +121,7 @@ PHPUnit is configured with two suites so unit and WordPress-loaded tests stay se
 |------|---------|
 | `tests/unit/` | Isolated unit tests with [Brain Monkey](https://brain-wp.github.io/BrainMonkey/) - no WordPress install required. Put most plugin tests here. |
 | `tests/unit/Test_Case.php` | Shared base test case (Brain Monkey `setUp` / `tearDown`). Extend this in unit tests. |
-| `tests/integration/` | Reserved for integration tests that need a real WordPress bootstrap/database. Empty by default; add tests here when you need end-to-end WP behaviour. |
+| `tests/integration/` | Reserved for integration tests that need a real WordPress bootstrap/database. Empty by default; add tests here when you need end-to-end WP behavior. |
 | `tests/bootstrap.php` | Shared PHPUnit bootstrap (defines plugin constants for tests; `*_PLUGIN_DIR_PATH` uses the real plugin directory). |
 
 See `tests/unit/Example_Test.php` for a minimal harness example (it does not depend on `Example_Class`). Run `pnpm run phpunit:check` (or `composer phpunit`) to run both suites.
