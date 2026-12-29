@@ -163,4 +163,4 @@ PB4WP is also the structural and convention baseline for my other WordPress plug
 
 Shared rules live in [`AGENTS.md`](./AGENTS.md) at the repo root. The starter under `plugin-name/` includes a short local [`AGENTS.md`](./plugin-name/AGENTS.md) that points here (and stays out of release zips via `.distignore`). Downstream plugins keep the same thin file instead of copying the full policy.
 
-Each thin `AGENTS.md` should include an **Exceptions** section. Use a short placeholder when there are none yet. List only deliberate divergences from PB4WP there (for example a licensing SDK that owns uninstall, unscoped vendor deps, or an extra root bootstrap file). Do not restate the full baseline.
+Each thin `AGENTS.md` should include an Exceptions section. Use a short placeholder when there are none yet. List only deliberate divergences from PB4WP there (for example a licensing SDK that owns uninstall, unscoped vendor deps, or an extra root bootstrap file). Do not restate the full baseline.
