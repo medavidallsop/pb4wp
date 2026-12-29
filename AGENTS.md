@@ -66,6 +66,10 @@ Empty placeholders in tables may use `-` instead of `—`.
 
 Code comments may use ASCII hyphens for the same consistency. Do not "prettify" copy with Word-style punctuation.
 
+## Changelog
+
+In `readme.txt`, group changelog items by type, in this order: `Add`, `Update`, `Fix`. Use `Remove` after those when a release removes something. Keep items of the same type together rather than listing them in the order the work was done.
+
 ## Documentation in downstream plugins
 
 Downstream plugins should include a short `AGENTS.md` that:
