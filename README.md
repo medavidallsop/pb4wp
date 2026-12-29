@@ -4,15 +4,7 @@
 
 This is the boilerplate I use to build and maintain my own WordPress plugins. It is public in case it is useful for your projects too - it reflects how I like to work, not a one-size-fits-all starter for every plugin author.
 
-Clone and rename it when starting something new, or lift the parts you want.
-
-## Conventions
-
-PB4WP is also the structural and convention baseline for my other WordPress plugins. Downstream plugins should follow this repo's layout and practices where practical (tooling, folder structure, copy style, and so on).
-
-Shared rules live in [`AGENTS.md`](./AGENTS.md) at the repo root. The starter under `plugin-name/` includes a short local [`AGENTS.md`](./plugin-name/AGENTS.md) that points here (and stays out of release zips via `.distignore`). Downstream plugins keep the same thin file instead of copying the full policy.
-
-Each thin `AGENTS.md` should include an **Exceptions** section. Use a short placeholder when there are none yet. List only deliberate divergences from PB4WP there (for example a licensing SDK that owns uninstall, unscoped vendor deps, or an extra root bootstrap file). Do not restate the full baseline.
+Clone and rename it when starting something new, or lift the parts you want. Shared rules for plugins built from this boilerplate live in [`AGENTS.md`](./AGENTS.md).
 
 ## Requirements
 
@@ -164,3 +156,11 @@ The zip will be created in `/zip`. Note: The `build:i18n` script is run automati
 `blueprint.json` is a minimal [WordPress Playground](https://developer.wordpress.org/playground/blueprints) blueprint: log in, install the plugin from wordpress.org by slug, and activate it. It is listed in `.distignore` so it is not shipped in the release zip.
 
 Keeping the file in the Git repo is not enough for the plugin directory Live Preview. Commit it to the WordPress.org SVN assets folder as `/assets/blueprints/blueprint.json` (the directory assets folder next to `trunk`, not the plugin `assets/` build output), then set Live Preview to public from the plugin Advanced view. See [Previews and Blueprints](https://developer.wordpress.org/plugins/wordpress-org/previews-and-blueprints/). If the plugin is not distributed on wordpress.org (or you do not need Playground), delete `blueprint.json`. After find-and-replace, the slug should already match; update `landingPage` when you add a real admin screen.
+
+## Conventions
+
+PB4WP is also the structural and convention baseline for my other WordPress plugins. Downstream plugins should follow this repo's layout and practices where practical (tooling, folder structure, copy style, and so on).
+
+Shared rules live in [`AGENTS.md`](./AGENTS.md) at the repo root. The starter under `plugin-name/` includes a short local [`AGENTS.md`](./plugin-name/AGENTS.md) that points here (and stays out of release zips via `.distignore`). Downstream plugins keep the same thin file instead of copying the full policy.
+
+Each thin `AGENTS.md` should include an **Exceptions** section. Use a short placeholder when there are none yet. List only deliberate divergences from PB4WP there (for example a licensing SDK that owns uninstall, unscoped vendor deps, or an extra root bootstrap file). Do not restate the full baseline.
